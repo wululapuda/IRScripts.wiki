@@ -484,14 +484,4 @@ function horn() {
 
 ---
 
-## 建议的 Wiki 页面结构
 
-| Wiki 页面 | 内容 |
-|-----------|------|
-| Home | 简介、依赖、安装 |
-| Getting Started | 快速开始、JSON 配置 |
-| Script Modes | LOOP / ONCE / BUTTON 详解 |
-| API Reference | 本文档 |
-| stock.control | 机车控制专题 |
-| stock.readout | 读数对照表 |
-| Examples | 更多示例脚本 |
