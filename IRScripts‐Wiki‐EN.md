@@ -475,14 +475,4 @@ function horn() {
 
 ---
 
-## Suggested Wiki Page Structure
 
-| Page | Content |
-|------|---------|
-| Home | Overview, dependencies, installation |
-| Getting Started | Quick start, JSON config |
-| Script Modes | LOOP / ONCE / BUTTON |
-| API Reference | This document |
-| stock.control | Locomotive control details |
-| stock.readout | Readout reference table |
-| Examples | More sample scripts |
