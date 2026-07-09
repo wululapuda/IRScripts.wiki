@@ -1,4 +1,4 @@
-[EN](Globals-EN) | **中文**
+﻿[EN](Globals-EN) | **中文**
 
 [< 目录](Handbook-ZH)
 
@@ -43,7 +43,7 @@ OBJ 加载、网格变换、渲染。详见 [model API](Model-ZH)。
 
 ## track
 
-轨道几何与道岔方向查询。详见 [track API](Track-ZH)。
+轨道几何与道岔方向；**轨道脚本**内 `track.here()` / `track.pos()` 以放置点为准。详见 [track API](Track-ZH)。
 
 ---
 

@@ -22,7 +22,7 @@ OBJ load, mesh transforms, rendering — [Model-EN](Model-EN).
 
 ## track
 
-Track geometry, switch direction — [Track-EN](Track-EN).
+Track geometry; in **track scripts** `track.here()` / `track.pos()` use placement coords. See [Track-EN](Track-EN).
 
 ## print(message)
 

@@ -4,63 +4,99 @@
 
 ---
 
-# track API
+# Track scripts & track API
 
-Root-level global. Read-only IR track geometry — does not alter native track loading.
+Track scripts customize **placement and update logic**. All coordinates use the **track placement point** — **never rolling stock position**.
 
 **Server-side only.**
 
 ---
 
-## Geometry query
+## Registration (track JSON)
 
-```javascript
-var info = track.here();
-var info = track.at([x, y, z]);
-```
-
-| Field | Description |
-|-------|-------------|
-| `type` | `STRAIGHT` / `SLOPE` / `TURN` / `SWITCH` / `CUSTOM` / `TURNTABLE` |
-| `trackId` | Track definition ID |
-| `direction` | Curve handedness: `NONE` / `LEFT` / `RIGHT` |
-| `switchDirection` | Active routing: `NONE` / `STRAIGHT` / `TURN` |
-| `switchForced` | Forced lock: `NONE` / `STRAIGHT` / `TURN` |
-| `branch1` / `branch2` | Switch straight / turn branch endpoints |
-| `controls` | Bézier control points (world coords) |
-| `usesNative` | Type uses IR native loading |
-| `scriptPath` | Registered JS path or null |
-
----
-
-## Track JSON script registry
-
-Optional `scripts` block in track JSON — all 6 types can be empty:
+Add optional `scripts` block (empty = IR native):
 
 ```json
 "scripts": {
-  "straight": "abab",
-  "slope": "cdcd",
-  "curve": "",
-  "switch": "",
-  "customcurve": "",
-  "turntable": ""
+  "straight": "nobase_straight",
+  "switch": "nobase_switch",
+  "curve": ""
 }
 ```
 
-Empty or missing key → **IR native** for that type.  
-Non-empty → `domain:scripts/xxx.js`
+Non-empty values resolve to `domain:scripts/xxx.js`.
 
 ---
 
-## Registry query
+## Required functions (hard rule)
+
+Every registered track `.js` **must** define:
+
+### `init()` — all types
+
+- Called **once** per **track state update**
+- Fires when the **player places** the track
+- Also fires on rebuild (neighbor changes, chunk load) when state changes
+- Deduplicated by state fingerprint
+
+### `switch()` — SWITCH type only
+
+- Called when **switch routing direction** changes
+- Defines how the track should change on switch toggle
+
+Missing `init` → script skipped, error logged.  
+Missing `switch` on switches → switch toggle skipped, error logged.
+
+---
+
+## Example
 
 ```javascript
-track.script(trackId, "straight");
-track.hasScript(trackId, "switch");
-track.usesNative(trackId, "curve");
-track.scriptTypes();
+function init() {
+    var pos = track.pos();     // placement block [x, y, z]
+    var info = track.here();   // geometry at placement point
+    print("placed at " + pos.join(", "));
+}
+
+function switch() {
+    print("routing: " + track.here().switchDirection);
+}
 ```
 
 > **Note**
-> Registration and query only — execution on track placement not yet wired.
+> No `stock` in track scripts. `track.here()` is always the **placement tile**, not the train.
+
+---
+
+## When functions run
+
+| Event | Function |
+|-------|----------|
+| Player places track | `init()` |
+| Neighbor change / rebuild | `init()` (if state changed) |
+| Chunk load | `init()` (if state changed) |
+| Switch direction change | `switch()` |
+
+---
+
+## track API (in track scripts)
+
+| Method | Description |
+|--------|-------------|
+| `track.pos()` | Placement block `[x, y, z]` |
+| `track.here()` | Geometry at placement point |
+| `track.at([x,y,z])` | Query another world position |
+
+### `track.here()` fields
+
+`placement`, `type`, `trackId`, `direction`, `switchDirection`, `switchForced`, `start`, `end`, `branch1`, `branch2`, `controls`, `gauge`, `gaugeScale`
+
+### Registry queries
+
+`track.script()`, `track.hasScript()`, `track.usesNative()`, `track.scriptTypes()`
+
+---
+
+## Logging
+
+`[TrackScript|path|x, y, z] message` — enable debug with `-Dirscripts.debug=true`
