@@ -119,7 +119,9 @@ function switch() {
 | `switchDirection` | 道岔走行：`NONE` / `STRAIGHT` / `TURN` |
 | `switchForced` | 道岔锁定 |
 | `start` / `end` | 端点 `{position, normal}` 世界坐标 |
-| `branch1` / `branch2` | 道岔直向/侧向分支 |
+| `branch1` / `branch2` | 道岔直向/侧向分支 `{position, normal}` |
+| `track.getBranch2EndPosition()` | 方向二末端世界坐标 `[x, y, z]` |
+| `track.getBranch2EndNormal()` | 方向二末端世界法向（单位切线） |
 | `controls` | Bézier 控制点（世界坐标） |
 | `gauge` / `gaugeScale` | 轨距 |
 

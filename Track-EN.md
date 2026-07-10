@@ -91,6 +91,15 @@ function switch() {
 
 `placement`, `type`, `trackId`, `direction`, `switchDirection`, `switchForced`, `start`, `end`, `branch1`, `branch2`, `controls`, `gauge`, `gaugeScale`
 
+**Switch branch 2 (turn / 方向二) shortcuts:**
+
+```javascript
+var endPos = track.getBranch2EndPosition();   // [x, y, z] world
+var endNormal = track.getBranch2EndNormal();  // unit tangent at endpoint
+// optional: pass [x, y, z] to query another switch tile
+var pos2 = track.getBranch2EndPosition([100, 64, 200]);
+```
+
 ### Registry queries
 
 `track.script()`, `track.hasScript()`, `track.usesNative()`, `track.scriptTypes()`
